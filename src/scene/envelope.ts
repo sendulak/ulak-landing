@@ -1,6 +1,7 @@
 import { CanvasTexture, Group, Mesh, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, type BufferGeometry } from 'three';
-import { clayMaterial, clayShape, ResizableBlock } from './clay';
+import { clayMaterial, ResizableBlock } from './clay';
 import { groundShadow } from './groundShadow';
+import { loadParts, part, type PartName } from './parts';
 import { lerp, smooth, Spring } from './spring';
 import { createStage, reducedMotion } from './stage';
 import { token } from './tokens';
@@ -30,13 +31,13 @@ function wordmark(): CanvasTexture {
 
 /** The finished email slides in, the flap closes, and it lifts off. */
 export async function createEnvelope(canvas: HTMLCanvasElement, trigger: HTMLElement): Promise<void> {
-  await document.fonts.load('700 40px "Instrument Sans Variable"');
+  await Promise.all([loadParts(), document.fonts.load('700 40px "Instrument Sans Variable"')]);
   const blue = token('blue');
   const paper = (scale: number) => clayMaterial(blue.clone().multiplyScalar(scale));
-  const block = (w: number, h: number, depth: number): BufferGeometry => {
-    const clay = new ResizableBlock({ depth });
+  const block = (from: PartName, w: number, h: number, depth: number): BufferGeometry => {
+    const clay = new ResizableBlock(part(from));
     clay.resize(w, h);
-    return clay.geometry;
+    return clay.geometry.scale(1, 1, depth / clay.top);
   };
   const group = new Group();
   const add = (mesh: Mesh, parent: Group = group): Mesh => {
@@ -44,22 +45,21 @@ export async function createEnvelope(canvas: HTMLCanvasElement, trigger: HTMLEle
     parent.add(mesh);
     return mesh;
   };
-  add(new Mesh(block(W, H, 0.34), paper(0.8)));
+  add(new Mesh(block('panel', W, H, 0.34), paper(0.8)));
   const letter = new Group();
-  add(new Mesh(block(W - 0.42, H - 0.24, 0.14), clayMaterial('white')), letter);
+  add(new Mesh(block('panel2', W - 0.42, H - 0.24, 0.14), clayMaterial(token('cream'))), letter);
   const strips: [string, number, number, number][] = [['marigold', 0.6, 0.34, 2.4], ['coral', 0.24, 0.14, 2.4], ['sky', 0.02, 0.14, 1.8]];
   for (const [name, y, h, w] of strips) {
-    const strip = add(new Mesh(block(w, h, 0.1), clayMaterial(token(name))), letter);
+    const strip = add(new Mesh(block('strip', w, h, 0.1), clayMaterial(token(name))), letter);
     strip.position.set((w - 2.4) / 2, y, 0.1);
   }
   group.add(letter);
-  const x = W / 2;
   const y = H / 2;
-  const pocket = add(new Mesh(clayShape([[-x, -y], [x, -y], [x, y], [0, -0.16], [-x, y]], 0.3, 0.32), paper(1)));
+  const pocket = add(new Mesh(part('pocket'), paper(1)));
   pocket.position.z = POCKET_Z;
   const hinge = new Group();
   hinge.position.y = y;
-  add(new Mesh(clayShape([[-x, 0.03], [0, -1.5], [x, 0.03]], 0.34, 0.26), paper(1.14)), hinge);
+  add(new Mesh(part('flap'), paper(1.14)), hinge);
   group.add(hinge);
   const mark = new Mesh(new PlaneGeometry(1.1, 0.55), new MeshStandardMaterial({ map: wordmark(), transparent: true, roughness: 0.7 }));
   mark.position.set(0.94, -0.7, POCKET_Z + 0.324);

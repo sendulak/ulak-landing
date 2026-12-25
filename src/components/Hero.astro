@@ -10,25 +10,25 @@ const instructions = [
 ] as const;
 ---
 <section class="hero-track relative" id="hero">
-  <div class="hero-stage sticky top-0 h-svh min-h-[38rem] overflow-hidden">
+  <div class="hero-stage sticky top-0 h-svh min-h-[38rem] overflow-hidden bg-backdrop">
     <canvas class="hero-canvas absolute inset-0 size-full opacity-0 transition-opacity duration-300" aria-hidden="true"></canvas>
     <div class="absolute inset-0 max-[1359px]:hidden" aria-hidden="true">
       {labels.map(([id, text]) => (
         <span data-layer={id} class="hero-label absolute left-0 top-0 flex items-center text-[0.8rem] font-semibold opacity-0 will-change-transform">
-          <span class="rounded-md bg-white px-2.5 py-1 shadow-[inset_0_0_0_1px_var(--color-line)]">{text}</span>
-          <span class="h-px w-10 bg-ink"></span><span class="size-1.5 rounded-full bg-ink"></span>
+          <span class="clay [--clay-skew:1.6deg] px-3 py-1.5 [--clay-cut:0.4rem_0.5rem_0.35rem_0.5rem]">{text}</span>
+          <span class="h-px w-6 bg-ink"></span><span class="size-1.5 rounded-full bg-ink"></span>
         </span>
       ))}
     </div>
 
-    <div class="hero-content shell relative grid h-full grid-rows-[auto_1fr_auto] gap-x-6 pt-20 pb-6 xl:grid-rows-1 xl:items-center xl:pt-16 xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)_18.5rem]">
-      <div>
+    <div class="hero-content shell relative grid h-full grid-rows-[auto_1fr_auto] gap-x-6 pt-24 pb-6 xl:grid-rows-1 xl:items-center xl:pt-16 xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)_18.5rem]">
+      <div class="hero-copy">
         <h1 class="text-[clamp(2.35rem,4.2vw,4rem)] font-bold leading-[0.97] tracking-[-0.045em]">One campaign. A&nbsp;different email for everyone on your list.</h1>
-        <p class="mt-4 max-w-[34ch] text-lg text-muted xl:mt-6 xl:text-xl">Tell ulak what to send, or let your agent draft it.</p>
-        <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted empty:hidden"><StatusLabel of="personal" name="Personal versions" /><StatusLabel of="agent" name="Agent control" /></p>
+        <p class="mt-4 max-w-[34ch] text-lg text-ink/85 xl:mt-6 xl:text-xl">Tell ulak what to send, or let your agent draft it.</p>
+        <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-ink/85 empty:hidden"><StatusLabel of="personal" name="Personal versions" /><StatusLabel of="agent" name="Agent control" /></p>
         <div class="mt-5 flex items-center gap-6 xl:mt-8">
           <a href="https://app.sendulak.com" class="btn">Start sending <Icon name="arrow" /></a>
-          <a href="#tool" class="font-semibold underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:decoration-ink">See the tool</a>
+          <a href="#tool" class="font-semibold underline decoration-ink/35 decoration-2 underline-offset-[6px] transition-colors hover:decoration-ink">See the tool</a>
         </div>
       </div>
 
@@ -36,11 +36,11 @@ const instructions = [
         <img src="/hero-poster.webp" alt="An email separated into its header, image, text, button and footer" class="hero-poster absolute inset-0 size-full scale-[1.2] object-contain md:scale-[1.4] transition-opacity duration-300" width="1200" height="1200" fetchpriority="high" />
       </div>
 
-      <div class="xl:rounded-xl xl:bg-white xl:p-4 xl:shadow-[inset_0_0_0_1px_var(--color-line)]">
+      <div class="xl:clay xl:p-5">
         <h2 class="text-sm font-semibold lg:text-base" id="instructions-title">Give it an instruction</h2>
         <div class="mt-2 grid grid-cols-2 gap-2 md:grid-cols-4 xl:mt-3 xl:grid-cols-1" role="group" aria-labelledby="instructions-title">
           {instructions.map(({ id, label, icon, said }) => (
-            <button type="button" data-instruction={id} data-said={said} aria-pressed="false" class="instruction flex min-h-11 items-center gap-2 rounded-lg bg-surface px-3 text-left text-[0.85rem] font-semibold leading-tight transition-[background-color,color,transform] duration-150 hover:bg-line active:scale-[0.98] aria-pressed:bg-ink aria-pressed:text-white lg:gap-3 lg:text-[0.95rem]">
+            <button type="button" data-instruction={id} data-said={said} aria-pressed="false" class="instruction flex min-h-11 items-center gap-2 clay [--clay-skew:0.7deg] px-3 [--clay-cut:0.5rem_0.65rem_0.45rem_0.6rem] xl:[--clay:var(--color-surface)] text-left text-[0.85rem] font-semibold leading-tight transition-[color,transform] duration-150 hover:[--clay:var(--color-line)] active:scale-[0.98] aria-pressed:[--clay:var(--color-blue-ink)] aria-pressed:text-white aria-pressed:[--clay-shade:var(--shadow-clay-deep)] lg:gap-3 lg:text-[0.95rem]">
               <Icon name={icon} class="size-[1.1rem] shrink-0" />{label}
             </button>
           ))}
@@ -49,7 +49,7 @@ const instructions = [
       </div>
     </div>
 
-    <p class="hero-caption pointer-events-none absolute inset-x-5 bottom-8 mx-auto w-fit max-w-xl rounded-xl bg-ink px-6 py-4 text-center text-lg font-semibold text-white opacity-0 md:bottom-12 md:text-2xl md:tracking-[-0.02em]" aria-hidden="true">
+    <p class="hero-caption pointer-events-none absolute! clay inset-x-5 bottom-8 mx-auto w-fit max-w-xl px-7 py-4 text-center text-lg font-semibold text-ink opacity-0 md:bottom-12 md:text-2xl md:tracking-[-0.02em]" aria-hidden="true">
       Everyone on your list gets their own.<StatusLabel of="personal" class="ml-3" />
     </p>
   </div>
@@ -105,6 +105,7 @@ const instructions = [
       const hero = await createHero({
         track, canvas,
         anchor: find<HTMLElement>('.hero-anchor'),
+        copy: find<HTMLElement>('.hero-copy'),
         labels: [...document.querySelectorAll<HTMLElement>('.hero-label')],
         onProgress,
       }, state);

@@ -5,11 +5,11 @@ interface Props {
   subject: string;
   preview: string;
   cta?: string;
-  stock?: 'marigold' | 'sky' | 'lilac' | 'moss' | 'coral';
+  stock?: 'marigold' | 'sky' | 'apricot' | 'moss' | 'coral';
 }
 const { label, subject, preview, cta, stock = 'sky' } = Astro.props;
 ---
-<figure data-stock={stock} class="not-prose my-8 overflow-hidden rounded-xl bg-white shadow-[inset_0_0_0_1px_var(--color-line)]">
+<figure data-stock={stock} class="not-prose my-8 overflow-hidden clay-box">
   <figcaption class="bg-(--stock-tint) px-6 py-3 text-sm font-semibold text-(--stock-ink)">{label}</figcaption>
   <div class="border-b border-line px-6 py-4">
     <p class="font-semibold">{subject}</p>

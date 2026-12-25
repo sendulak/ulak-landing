@@ -33,19 +33,19 @@ import StatusLabel from "../components/StatusLabel.svelte";
         <section class="reveal">
           <h2 class="text-2xl font-bold tracking-tight">Integrations <StatusLabel of="integrations" class="ml-1" /></h2>
           <div class="mt-6 grid sm:grid-cols-2 gap-4">
-            <div class="border border-gray-200 rounded-xl p-5">
+            <div class="clay p-5">
               <h3 class="font-semibold">Stripe</h3>
               <p class="mt-1 text-sm text-muted">Sync customers with their plan and subscription status.</p>
             </div>
-            <div class="border border-gray-200 rounded-xl p-5">
+            <div class="clay p-5">
               <h3 class="font-semibold">HubSpot</h3>
               <p class="mt-1 text-sm text-muted">Pull contacts with company, job title and lifecycle stage.</p>
             </div>
-            <div class="border border-gray-200 rounded-xl p-5">
+            <div class="clay p-5">
               <h3 class="font-semibold">Salesforce</h3>
               <p class="mt-1 text-sm text-muted">Pull contacts and open leads from your CRM.</p>
             </div>
-            <div class="border border-gray-200 rounded-xl p-5">
+            <div class="clay p-5">
               <h3 class="font-semibold">CSV upload <StatusLabel of="csvImport" /></h3>
               <p class="mt-1 text-sm text-muted">Drop in a spreadsheet. Works with any data source.</p>
             </div>
@@ -57,7 +57,7 @@ import StatusLabel from "../components/StatusLabel.svelte";
           <h2 class="text-2xl font-bold tracking-tight">Campaigns</h2>
           <div class="mt-6 space-y-4 text-muted leading-relaxed">
             <p>A campaign is a single message that ulak can turn into a different email for each recipient. <StatusLabel of="personal" /></p>
-            <div class="border border-gray-200 rounded-xl p-5 bg-surface">
+            <div class="clay-dent p-5">
               <p class="text-sm font-medium text-ink mb-2">Example prompt</p>
               <p class="text-sm text-muted italic">"We just launched dark mode. Let our users know — keep it casual and short."</p>
             </div>
@@ -79,7 +79,7 @@ import StatusLabel from "../components/StatusLabel.svelte";
           <h2 class="text-2xl font-bold tracking-tight">API <StatusLabel of="campaignApi" class="ml-1" /></h2>
           <div class="mt-6 space-y-4 text-muted leading-relaxed">
             <p>Available on the Scale plan. Send campaigns programmatically, sync audiences, and pull analytics.</p>
-            <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <div class="clay-box overflow-hidden">
               <div class="bg-ink text-gray-300 p-5 text-sm font-mono leading-relaxed">
                 <p class="text-muted"># create a campaign</p>
                 <p>curl -X POST https://api.sendulak.com/v1/campaigns \</p>
@@ -95,27 +95,27 @@ import StatusLabel from "../components/StatusLabel.svelte";
         <section class="reveal">
           <h2 class="text-2xl font-bold tracking-tight">Limits & fair use</h2>
           <div class="mt-6">
-            <div class="border border-gray-200 rounded-xl overflow-hidden">
+            <div class="clay-box overflow-hidden">
               <table class="w-full text-sm">
                 <thead>
-                  <tr class="border-b border-gray-200 bg-surface">
+                  <tr class="border-b border-line bg-surface">
                     <th class="text-left p-4 font-semibold text-ink">Plan</th>
                     <th class="text-left p-4 font-semibold text-ink">People</th>
                     <th class="text-left p-4 font-semibold text-ink">Emails/mo</th>
                   </tr>
                 </thead>
                 <tbody class="text-muted">
-                  <tr class="border-b border-gray-100">
+                  <tr class="border-b border-line">
                     <td class="p-4">Free</td>
                     <td class="p-4">1,000</td>
                     <td class="p-4">5,000</td>
                   </tr>
-                  <tr class="border-b border-gray-100">
+                  <tr class="border-b border-line">
                     <td class="p-4">Pro</td>
                     <td class="p-4">10,000</td>
                     <td class="p-4">100,000</td>
                   </tr>
-                  <tr class="border-b border-gray-100">
+                  <tr class="border-b border-line">
                     <td class="p-4">Scale</td>
                     <td class="p-4">50,000</td>
                     <td class="p-4">500,000</td>

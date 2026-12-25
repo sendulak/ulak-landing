@@ -29,9 +29,9 @@
   grid-template-columns: 208px minmax(0, 1fr);
   height: 800px;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 0.9rem 1.1rem 0.85rem 1rem;
   background: var(--color-white);
-  box-shadow: 0 0 0 1px var(--color-line), 0 30px 60px -34px rgb(0 0 0 / 0.35);
+  box-shadow: 0 0 0 10px var(--color-cream), 0 0 0 11px rgb(150 84 40 / 0.1), 0 34px 50px -22px rgb(120 62 26 / 0.5);
   color: var(--color-gray-dark);
   font-family: var(--font-family);
   font-size: 14px;

@@ -13,20 +13,20 @@ export function createStage(canvas: HTMLCanvasElement, frame: (dt: number, time:
   const pmrem = new PMREMGenerator(renderer);
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04);
   scene.environment = environment.texture;
-  scene.environmentIntensity = 0.32;
+  scene.environmentIntensity = 0.26;
   pmrem.dispose();
   const camera = new PerspectiveCamera(24, 1, 0.5, 400);
-  const key = new DirectionalLight(0xffffff, 1.4);
-  key.position.set(-3.5, 9, 6);
+  const key = new DirectionalLight(0xfff1e2, 1.6);
+  key.position.set(-5, 8, 7);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   key.shadow.radius = 9;
-  key.shadow.intensity = 0.42;
+  key.shadow.intensity = 0.6;
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;
-  Object.assign(key.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 26 });
-  // Light from below keeps the undersides warm and soft instead of black.
-  scene.add(key, new HemisphereLight(0xffffff, 0xf0dcff, 0.4));
+  Object.assign(key.shadow.camera, { left: -9, right: 9, top: 7, bottom: -7, near: 1, far: 30 });
+  // The backdrop bounces peach light up into the undersides.
+  scene.add(key, new HemisphereLight(0xfff6ec, 0xf0b083, 0.62));
 
   let raf = 0;
   let onScreen = true;

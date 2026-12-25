@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import StatusLabel from './StatusLabel.svelte';
 import { plans } from '../data/plans';
 ---
-<section class="border-t border-line bg-white py-20 md:py-28" aria-labelledby="pricing-title">
+<section class="bg-surface py-20 md:py-28" aria-labelledby="pricing-title">
   <div class="shell">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <h2 id="pricing-title" class="heading">Start free. Pay when your list grows.</h2>
@@ -11,24 +11,24 @@ import { plans } from '../data/plans';
     </div>
     <ul class="mt-10 grid gap-4 md:grid-cols-3">
       {plans.map((plan) => (
-        <li class:list={['flex flex-col rounded-xl p-6', plan.featured ? 'shadow-[inset_0_0_0_2px_var(--color-ink)]' : 'shadow-[inset_0_0_0_1px_var(--color-line)]']}>
+        <li class:list={['clay flex flex-col p-7', plan.featured && '[--clay:var(--color-marigold)]']}>
           <h3 class="font-semibold">{plan.name}</h3>
-          <p class="mt-1 text-4xl font-bold tracking-[-0.04em]">{plan.price}<span class="text-base font-medium tracking-normal text-muted"> a month</span></p>
-          <ul class="mt-5 mb-7 grid gap-2 text-muted">
+          <p class="mt-1 text-4xl font-bold tracking-[-0.04em]">{plan.price}<span class="text-base font-medium tracking-normal"> a month</span></p>
+          <ul class="mt-5 mb-7 grid gap-2">
             {plan.points.map((point) => <li class="flex items-center gap-2.5"><Icon name="check" class="size-4 shrink-0 text-ink" />{point.text}{point.promise && <StatusLabel of={point.promise} />}</li>)}
           </ul>
-          <a href="https://app.sendulak.com" class:list={['btn mt-auto', !plan.featured && 'btn-quiet']}>{plan.cta}</a>
+          <a href="https://app.sendulak.com" class:list={['btn mt-auto [--clay-skew:0.5deg]', !plan.featured && 'btn-quiet']}>{plan.cta}</a>
         </li>
       ))}
     </ul>
   </div>
 </section>
 
-<section class="overflow-hidden border-t border-line" aria-labelledby="cta-title">
+<section class="overflow-hidden bg-backdrop" aria-labelledby="cta-title">
   <div class="shell grid items-center md:grid-cols-2">
     <div class="pt-16 md:py-28">
       <h2 id="cta-title" class="text-[clamp(2.6rem,5.2vw,4.8rem)] font-bold leading-[0.96] tracking-[-0.045em]">Write one. Send everyone theirs.</h2>
-      <StatusLabel of="personal" name="Personal versions" class="mt-5 text-sm text-muted" />
+      <StatusLabel of="personal" name="Personal versions" class="mt-5 text-sm text-ink/85" />
       <a href="https://app.sendulak.com" class="cta-button btn mt-8 flex w-fit min-h-14 px-7 text-lg">Start sending <Icon name="arrow" /></a>
     </div>
     <canvas class="cta-canvas h-[22rem] w-full md:h-[34rem]" aria-hidden="true"></canvas>

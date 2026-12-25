@@ -8,7 +8,7 @@ const CELL_X = 4.1;
 const CELL_Y = 5.4;
 const EMAIL_H = 4.45;
 const DEPTH = 0.34;
-const stocks = ['marigold', 'sky', 'lilac', 'moss', 'coral', 'blue'];
+const stocks = ['marigold', 'sky', 'apricot', 'moss', 'coral', 'blue'];
 
 const blank: Rect[] = [
   [0, 0, 3.3, 4.75],
@@ -60,7 +60,7 @@ export function createField(cols: number, rows: number) {
   const colorFrom = new Float32Array(count * 3);
   const colorTo = new Float32Array(count * 3);
   const depth = new Float32Array(count);
-  const white = token('page');
+  const white = token('cream');
   const gray = token('clay');
   const palette = stocks.map((s) => ({ base: token(`${s}-tint`).lerp(token(s), 0.3), mid: token(s), ink: token(`${s}-ink`) }));
   const random = seeded(4217);
@@ -83,7 +83,7 @@ export function createField(cols: number, rows: number) {
       depth[i] = b;
     }
   }
-  const geometry = clayBlock({ depth: DEPTH, cornerSteps: 2, edgeSteps: 4 });
+  const geometry = clayBlock({ depth: DEPTH });
   geometry.setAttribute('aCell', new InstancedBufferAttribute(cell, 4));
   geometry.setAttribute('aFrom', new InstancedBufferAttribute(from, 4));
   geometry.setAttribute('aTo', new InstancedBufferAttribute(to, 4));

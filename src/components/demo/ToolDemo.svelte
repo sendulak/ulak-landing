@@ -33,7 +33,7 @@
 	<ol class="-mx-1 flex max-w-full gap-1 overflow-x-auto p-1" aria-label="Campaign steps">
 		{#each steps as step, i (step.id)}
 			<li>
-				<button type="button" class="flex min-h-11 items-center gap-2 rounded-lg px-3 font-semibold transition-colors duration-150 {current === step.id ? 'bg-ink text-white' : 'hover:bg-surface'}" aria-current={current === step.id ? 'step' : undefined} onclick={() => go(step.id)}>
+				<button type="button" class="flex min-h-11 items-center gap-2 rounded-lg px-4 font-semibold transition-colors duration-150 {current === step.id ? 'bg-ink text-white' : 'hover:bg-surface'}" aria-current={current === step.id ? 'step' : undefined} onclick={() => go(step.id)}>
 					<span class="text-sm opacity-65">{i + 1}</span>{step.label}
 				</button>
 			</li>

@@ -62,7 +62,7 @@
 
 <div>
 	<div class="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-		<div class="flex flex-col rounded-xl p-4 shadow-[inset_0_0_0_1px_var(--color-line)]">
+		<div class="flex flex-col clay p-5">
 			<div class="mb-3 flex items-center justify-between gap-3 pl-3">
 				<h3 class="font-semibold">Agent session</h3>
 				<button type="button" class="btn btn-quiet px-3 text-sm" onclick={toggle}>{playing ? 'Pause' : step >= instructions.length ? 'Replay' : 'Play'}</button>
@@ -70,7 +70,7 @@
 			<Session {step} onstep={go} />
 		</div>
 
-		<div class="grid rounded-xl shadow-[inset_0_0_0_1px_var(--color-line)] md:grid-cols-2">
+		<div class="clay-box grid overflow-hidden md:grid-cols-2">
 			<div class="p-5">
 				<h3 class="font-semibold">Blocks</h3>
 				<p class="mt-1 text-[0.8rem] text-muted">Edit any of them yourself.</p>

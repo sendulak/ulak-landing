@@ -1,12 +1,14 @@
 import { CanvasTexture, Color, Group, Mesh, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, Vector3, type BufferGeometry, type MeshPhysicalMaterial } from 'three';
 import { clayMaterial, ResizableBlock } from './clay';
+import { ClayPicture } from './picture';
 import { EMAIL_WIDTH, layoutEmail, type EmailState, type LayerId, type LayerSpec } from './emailState';
 import { drawFace, PX } from './faces';
+import { part, type PartName } from './parts';
 import { lerp, smooth, Spring } from './spring';
 import { token } from './tokens';
 
-const DEPTH = 0.25;
-const BASE_DEPTH = 0.26;
+const DEPTH = 0.3;
+const BASE_DEPTH = 0.34;
 /** How far a resting block sinks into the sheet below it. */
 const PRESS = 0.09;
 /** Roughly how far the whole email leans back from the camera. */
@@ -14,12 +16,14 @@ const VIEW_TILT = -0.9;
 const CANVAS_W = Math.ceil(EMAIL_WIDTH * PX);
 const CANVAS_H = Math.ceil(1.9 * PX);
 
+const SCULPT: Record<LayerId, PartName> = { header: 'strip', image: 'panel', text: 'panel2', button: 'pill', footer: 'strip2' };
+
 class Layer {
   group = new Group();
   private canvas = document.createElement('canvas');
   private ctx: CanvasRenderingContext2D;
   private texture: CanvasTexture;
-  private block = new ResizableBlock({ depth: DEPTH });
+  private block: ResizableBlock;
   private body: Mesh<BufferGeometry, MeshPhysicalMaterial>;
   private face: Mesh<PlaneGeometry, MeshStandardMaterial>;
   private w: Spring;
@@ -33,8 +37,9 @@ class Layer {
   private targetColor: Color;
   private drawn: EmailState;
   private built = '';
+  private picture?: ClayPicture;
 
-  constructor(public spec: LayerSpec, private state: EmailState, private shot: HTMLImageElement) {
+  constructor(public spec: LayerSpec, private state: EmailState) {
     this.canvas.width = CANVAS_W;
     this.canvas.height = CANVAS_H;
     const ctx = this.canvas.getContext('2d');
@@ -50,6 +55,7 @@ class Layer {
     this.color = token(spec.color);
     this.targetColor = this.color.clone();
     this.drawn = state;
+    this.block = new ResizableBlock(part(SCULPT[spec.id]));
     this.body = new Mesh(this.block.geometry, clayMaterial(this.color));
     this.body.castShadow = this.body.receiveShadow = true;
     this.face = new Mesh(
@@ -59,8 +65,12 @@ class Layer {
     this.face.receiveShadow = true;
     // Both sit around the middle of the block, so it can turn over without a jump.
     this.body.position.z = -DEPTH / 2;
-    this.face.position.z = DEPTH / 2 + 0.003;
+    this.face.position.z = this.block.top - DEPTH / 2 + 0.002;
     this.group.add(this.body, this.face);
+    if (spec.id === 'image') {
+      this.picture = new ClayPicture(DEPTH / 2);
+      this.group.add(this.picture.group);
+    }
     this.rebuild();
   }
 
@@ -93,6 +103,7 @@ class Layer {
     this.built = key;
     this.block.resize(w, h);
     this.face.scale.set(w, h, 1);
+    this.picture?.fit(w, h);
     const uv = this.face.geometry.attributes.uv;
     const pxW = Math.min(CANVAS_W, w * PX);
     const pxH = Math.min(CANVAS_H, h * PX);
@@ -101,7 +112,7 @@ class Layer {
     }
     uv.needsUpdate = true;
     const ink = this.spec.id === 'button' ? 'white' : `#${token('ink').getHexString()}`;
-    drawFace(this.ctx, this.spec.id, this.drawn, pxW, pxH, ink, this.shot);
+    drawFace(this.ctx, this.spec.id, this.drawn, pxW, pxH, ink);
     this.texture.needsUpdate = true;
   }
 
@@ -130,11 +141,13 @@ class Layer {
     this.group.position.set(0, this.y.value, BASE_DEPTH - PRESS + DEPTH / 2 + this.rank.value * 0.48 * open + drift + this.lift.value + Math.sin(t * Math.PI) * 0.35);
     this.rebuild();
     this.body.material.color.copy(this.color).lerp(blankColor, blank);
+    this.picture?.paint(this.drawn.maya, blank, dt);
     // Hide the print while the block is edge-on, where it would show past the rounded side.
     this.face.material.opacity = (1 - blank) * smooth(0.25, 0.6, Math.abs(Math.cos(angle))) * smooth(0.15, 0.5, Math.cos(this.group.rotation.x + VIEW_TILT));
   }
 
   dispose(): void {
+    this.picture?.dispose();
     this.body.geometry.dispose();
     this.body.material.dispose();
     this.face.geometry.dispose();
@@ -147,20 +160,22 @@ class Layer {
 export class HeroEmail {
   group = new Group();
   readonly layers = new Map<LayerId, Layer>();
-  private sheet = new ResizableBlock({ depth: BASE_DEPTH });
+  private sheet = new ResizableBlock(part('sheet'));
   private base: Mesh<BufferGeometry, MeshPhysicalMaterial>;
   private height: Spring;
-  private blankColor = token('page');
+  private blankColor = token('cream');
+  private sheetColor = token('moss');
+  private sheetBlank = token('clay');
   private builtHeight = 0;
 
-  constructor(state: EmailState, shot: HTMLImageElement) {
+  constructor(state: EmailState) {
     const { layers, height } = layoutEmail(state);
     this.height = new Spring(height);
-    this.base = new Mesh(this.sheet.geometry, clayMaterial(token('clay')));
+    this.base = new Mesh(this.sheet.geometry, clayMaterial(this.sheetColor));
     this.base.castShadow = this.base.receiveShadow = true;
     this.group.add(this.base);
     for (const spec of layers) {
-      const layer = new Layer(spec, state, shot);
+      const layer = new Layer(spec, state);
       this.layers.set(spec.id, layer);
       this.group.add(layer.group);
     }
@@ -183,6 +198,7 @@ export class HeroEmail {
       this.builtHeight = h;
       this.sheet.resize(EMAIL_WIDTH + 0.3, h + 0.3);
     }
+    this.base.material.color.copy(this.sheetColor).lerp(this.sheetBlank, blank);
     for (const layer of this.layers.values()) layer.step(dt, time, open, blank, this.blankColor);
   }
 

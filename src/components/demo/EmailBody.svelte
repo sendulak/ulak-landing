@@ -18,7 +18,7 @@
 	<img src="/demo/dark-mode.svg" alt="The app in dark mode" width="1200" height="600" class="block h-auto w-full rounded-md" loading="lazy" />
 {/snippet}
 
-<div class="flex h-full flex-col gap-3 bg-white p-4 text-[0.875rem] leading-snug text-ink" data-stock={stock}>
+<div class="flex h-full flex-col gap-3 rounded-[0.5rem_0.65rem_0.45rem_0.6rem] bg-white p-4 text-[0.875rem] leading-snug text-ink" data-stock={stock}>
 	<p class="text-base font-bold tracking-[-0.04em]">northwind</p>
 	{#if photo && photoFirst}{@render shot()}{/if}
 	<p class="text-lg font-bold leading-tight tracking-[-0.025em]">{heading}</p>

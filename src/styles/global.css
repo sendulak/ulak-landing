@@ -4,40 +4,47 @@
 @theme {
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Chrome: neutral only. */
-  --color-page: oklch(0.988 0.002 265);
-  --color-surface: oklch(0.965 0.003 265);
-  --color-line: oklch(0.905 0.005 265);
-  --color-ink: oklch(0.17 0.006 265);
-  --color-muted: oklch(0.46 0.012 265);
-  --color-primary: var(--color-ink);
-  --color-primary-hover: oklch(0.31 0.008 265);
-  --color-good: oklch(0.5 0.13 145);
-  --color-good-tint: oklch(0.95 0.045 145);
+  /* Chrome: warm paper, with the peach studio backdrop behind the clay. */
+  --color-page: oklch(0.965 0.02 68);
+  --color-backdrop: oklch(0.85 0.073 60);
+  --color-cream: oklch(0.985 0.011 78);
+  --color-surface: oklch(0.935 0.027 68);
+  --color-line: oklch(0.87 0.038 64);
+  --color-ink: oklch(0.25 0.03 45);
+  --color-muted: oklch(0.43 0.035 48);
+  --color-primary: oklch(0.53 0.145 34);
+  --color-primary-hover: oklch(0.49 0.145 34);
+  --color-good: oklch(0.47 0.085 148);
+  --color-good-tint: oklch(0.94 0.035 145);
 
-  /* Paper stocks: only emails get these. */
-  --color-marigold: oklch(0.83 0.13 78);
-  --color-marigold-tint: oklch(0.965 0.032 80);
-  --color-marigold-ink: oklch(0.5 0.12 62);
-  --color-sky: oklch(0.82 0.09 240);
-  --color-sky-tint: oklch(0.96 0.022 240);
-  --color-sky-ink: oklch(0.45 0.14 255);
-  --color-lilac: oklch(0.8 0.1 305);
-  --color-lilac-tint: oklch(0.96 0.025 305);
-  --color-lilac-ink: oklch(0.45 0.17 300);
-  --color-moss: oklch(0.8 0.12 135);
-  --color-moss-tint: oklch(0.965 0.035 135);
-  --color-moss-ink: oklch(0.45 0.12 138);
-  --color-coral: oklch(0.76 0.13 28);
-  --color-coral-tint: oklch(0.962 0.022 28);
-  --color-coral-ink: oklch(0.49 0.16 28);
-  --color-blue: oklch(0.43 0.2 265);
-  --color-blue-tint: oklch(0.955 0.022 265);
-  --color-blue-ink: oklch(0.43 0.2 265);
+  /* Clay colors: emails, icons and props. */
+  --color-marigold: oklch(0.82 0.132 86);
+  --color-marigold-tint: oklch(0.955 0.045 88);
+  --color-marigold-ink: oklch(0.48 0.1 75);
+  --color-sky: oklch(0.78 0.065 268);
+  --color-sky-tint: oklch(0.945 0.02 270);
+  --color-sky-ink: oklch(0.45 0.11 270);
+  --color-apricot: oklch(0.75 0.125 52);
+  --color-apricot-tint: oklch(0.945 0.034 60);
+  --color-apricot-ink: oklch(0.49 0.12 46);
+  --color-moss: oklch(0.69 0.065 148);
+  --color-moss-tint: oklch(0.945 0.024 145);
+  --color-moss-ink: oklch(0.43 0.062 150);
+  --color-coral: oklch(0.67 0.135 36);
+  --color-coral-tint: oklch(0.94 0.032 38);
+  --color-coral-ink: oklch(0.5 0.14 34);
+  --color-blue: oklch(0.6 0.105 270);
+  --color-blue-tint: oklch(0.945 0.02 270);
+  --color-blue-ink: oklch(0.47 0.12 270);
+
+  /* Pressed clay: light catches the top edge, warm shade gathers below. */
+  --shadow-clay: inset 0 2px 3px rgb(255 255 255 / 0.75), inset 0 -5px 9px rgb(150 84 40 / 0.13), 0 2px 3px rgb(120 62 26 / 0.1), 0 16px 28px -14px rgb(120 62 26 / 0.38);
+  --shadow-clay-deep: inset 0 2px 3px rgb(255 255 255 / 0.4), inset 0 -5px 8px rgb(70 25 10 / 0.22), 0 2px 3px rgb(120 62 26 / 0.14), 0 12px 20px -10px rgb(120 62 26 / 0.5);
+  --shadow-dent: inset 0 2px 5px rgb(120 62 26 / 0.2), inset 0 -1px 2px rgb(255 255 255 / 0.8);
 }
 
 /* Read only by the 3D scene. Tailwind drops theme colors that no class uses. */
-:root { --color-clay: oklch(0.87 0.05 295); }
+:root { --color-clay: oklch(0.9 0.04 70); }
 
 @layer base {
   body { background: var(--color-page); }
@@ -50,38 +57,78 @@
 [data-stock] { --stock: var(--color-line); --stock-tint: var(--color-surface); --stock-ink: var(--color-ink); }
 [data-stock="marigold"] { --stock: var(--color-marigold); --stock-tint: var(--color-marigold-tint); --stock-ink: var(--color-marigold-ink); }
 [data-stock="sky"] { --stock: var(--color-sky); --stock-tint: var(--color-sky-tint); --stock-ink: var(--color-sky-ink); }
-[data-stock="lilac"] { --stock: var(--color-lilac); --stock-tint: var(--color-lilac-tint); --stock-ink: var(--color-lilac-ink); }
+[data-stock="apricot"] { --stock: var(--color-apricot); --stock-tint: var(--color-apricot-tint); --stock-ink: var(--color-apricot-ink); }
 [data-stock="moss"] { --stock: var(--color-moss); --stock-tint: var(--color-moss-tint); --stock-ink: var(--color-moss-ink); }
 [data-stock="coral"] { --stock: var(--color-coral); --stock-tint: var(--color-coral-tint); --stock-ink: var(--color-coral-ink); }
 [data-stock="blue"] { --stock: var(--color-blue); --stock-tint: var(--color-blue-tint); --stock-ink: var(--color-blue-ink); }
 
+/*
+ * A cut piece of clay behind the content: two layers, the lower one slightly skewed, so no side is quite straight.
+ * Set --clay for its color, --clay-cut for its corners, --clay-shade for its light and --clay-skew for its unevenness.
+ */
+@utility clay-skin {
+  position: relative;
+  isolation: isolate;
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--clay-cut);
+    background: var(--clay);
+    box-shadow: var(--clay-shade);
+    transition: background-color 150ms ease;
+  }
+  &::after { z-index: -2; transform: skew(calc(var(--clay-skew) * -0.7), var(--clay-skew)); }
+}
 @utility btn {
+  @apply clay-skin;
+  --clay: var(--color-primary);
+  --clay-cut: 0.6rem 0.75rem 0.55rem 0.7rem / 0.7rem 0.55rem 0.75rem 0.6rem;
+  --clay-shade: var(--shadow-clay-deep);
+  --clay-skew: 1.1deg;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
   min-height: 2.75rem;
   padding: 0.6rem 1.25rem;
-  border-radius: 0.5rem;
-  background: var(--color-ink);
   color: white;
   font-weight: 600;
-  transition: background-color 150ms ease, transform 150ms ease;
-  &:hover { background: var(--color-primary-hover); }
-  &:active { transform: scale(0.97); }
+  transition: transform 150ms ease;
+  &:hover { --clay: var(--color-primary-hover); }
+  &:active { transform: scale(0.96); }
 }
 @utility btn-quiet {
-  background: white;
+  --clay: var(--color-surface);
+  --clay-shade: var(--shadow-clay);
   color: var(--color-ink);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-  &:hover { background: var(--color-surface); }
+  &:hover { --clay: var(--color-line); }
+}
+@utility clay {
+  @apply clay-skin;
+  --clay: var(--color-cream);
+  --clay-cut: 0.85rem 1.15rem 0.8rem 1.05rem / 1.1rem 0.8rem 1.15rem 0.85rem;
+  --clay-shade: var(--shadow-clay);
+  --clay-skew: 0.55deg;
+}
+/* The same cut in one layer, for boxes that must clip what they hold. */
+@utility clay-box {
+  border-radius: 0.85rem 1.15rem 0.8rem 1.05rem / 1.1rem 0.8rem 1.15rem 0.85rem;
+  background: var(--color-cream);
+  box-shadow: var(--shadow-clay);
+}
+@utility clay-dent {
+  border-radius: 0.6rem 0.75rem 0.55rem 0.7rem / 0.7rem 0.55rem 0.75rem 0.6rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-dent);
 }
 @utility shell { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
 @utility heading { font-size: clamp(2rem, 3.2vw, 2.9rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 6rem;
 }
 
 /* Reveal animations — visible by default, animated only when JS loads */

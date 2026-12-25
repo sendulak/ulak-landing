@@ -12,8 +12,10 @@ function text(ctx: Ctx, value: string, x: number, y: number, size: number, weigh
 }
 
 /** Draws one block's printed side. Text stays live-size, so blocks can resize without stretching it. */
-export function drawFace(ctx: Ctx, id: LayerId, state: EmailState, w: number, h: number, ink: string, shot: HTMLImageElement): void {
+export function drawFace(ctx: Ctx, id: LayerId, state: EmailState, w: number, h: number, ink: string): void {
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  // The picture is modelled, not printed.
+  if (id === 'image') return;
   ctx.save();
   ctx.fillStyle = ink;
   ctx.textBaseline = 'middle';
@@ -23,18 +25,6 @@ export function drawFace(ctx: Ctx, id: LayerId, state: EmailState, w: number, h:
     ctx.textAlign = 'right';
     ctx.globalAlpha = 0.7;
     text(ctx, state.maya ? 'For Maya' : 'Product news', w - pad, h / 2 + 4, 42, 600, '-0.01em');
-  } else if (id === 'image') {
-    const inset = 46;
-    const boxW = w - inset * 2;
-    const boxH = h - inset * 2;
-    if (boxH > 0) {
-      ctx.beginPath();
-      ctx.roundRect(inset, inset, boxW, boxH, 24);
-      ctx.clip();
-      const scale = Math.max(boxW / shot.naturalWidth, boxH / shot.naturalHeight);
-      const drawW = shot.naturalWidth * scale;
-      ctx.drawImage(shot, inset + (boxW - drawW) / 2, inset, drawW, shot.naturalHeight * scale);
-    }
   } else if (id === 'text') {
     const title = state.maya ? 'Made for your 2am self' : 'Dark mode is here';
     const lines = state.maya

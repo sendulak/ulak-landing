@@ -2,14 +2,16 @@
 import Icon from './Icon.astro';
 import StatusLabel from './StatusLabel.svelte';
 import { features } from '../data/features';
+
+const stocks = ['marigold', 'sky', 'moss', 'coral', 'apricot', 'marigold'];
 ---
-<section class="border-t border-line py-20 md:py-24" aria-labelledby="everything-title">
+<section class="py-20 md:py-24" aria-labelledby="everything-title">
   <div class="shell grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-14">
     <h2 id="everything-title" class="heading">The rest of the job, covered</h2>
-    <ul class="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-      {features.map((feature) => (
-        <li class="flex gap-4 border-t border-line py-6">
-          <Icon name={feature.icon} class="mt-0.5 size-6 shrink-0" />
+    <ul class="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature, i) => (
+        <li class="flex gap-4">
+          <span class="grid size-14 shrink-0 place-items-center clay [--clay:var(--stock)] [--clay-cut:0.7rem_0.95rem_0.65rem_0.85rem] [--clay-shade:var(--shadow-clay-deep)] [--clay-skew:3deg]" data-stock={stocks[i % stocks.length]}><Icon name={feature.icon} class="size-6" /></span>
           <div>
             <h3 class="font-semibold">{feature.title}{feature.promise && <StatusLabel of={feature.promise} class="ml-2" />}</h3>
             <p class="mt-1 text-muted">{feature.text}</p>

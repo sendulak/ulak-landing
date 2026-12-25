@@ -37,11 +37,11 @@ export function layoutEmail(state: EmailState): { layers: LayerSpec[]; height: n
     footer: 0.42,
   };
   const colors: Record<LayerId, string> = {
-    header: 'marigold',
-    image: state.maya ? 'marigold-tint' : 'sky',
-    text: state.maya ? 'marigold-tint' : 'page',
+    header: state.maya ? 'marigold' : 'coral',
+    image: state.maya ? 'blue' : 'marigold',
+    text: state.maya ? 'marigold-tint' : 'cream',
     button: state.maya ? 'marigold-ink' : 'blue',
-    footer: state.maya ? 'marigold' : 'lilac-tint',
+    footer: state.maya ? 'marigold' : 'apricot-tint',
   };
   const height = order.reduce((sum, id) => sum + heights[id] + GAP, -GAP);
   let cursor = height / 2;

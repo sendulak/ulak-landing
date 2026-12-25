@@ -1,4 +1,4 @@
-export type Stock = 'marigold' | 'sky' | 'lilac' | 'moss' | 'coral' | 'blue' | 'plain';
+export type Stock = 'marigold' | 'sky' | 'apricot' | 'moss' | 'coral' | 'blue' | 'plain';
 
 export interface EmailContent {
   heading: string;
@@ -32,7 +32,7 @@ export const recipients: Recipient[] = [
     cta: 'Try dark mode', photo: false,
   },
   {
-    name: 'Sarah', fact: 'Runs a team of 14', stock: 'lilac',
+    name: 'Sarah', fact: 'Runs a team of 14', stock: 'apricot',
     subject: 'Dark mode for all 14 of you',
     heading: 'Hi Sarah,',
     body: 'You can now set dark mode for the whole team, or let everyone pick their own.',

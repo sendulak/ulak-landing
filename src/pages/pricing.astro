@@ -18,70 +18,70 @@ import StatusLabel from "../components/StatusLabel.svelte";
 
       <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Free -->
-        <div class="border border-gray-200 rounded-2xl p-8 flex flex-col reveal stagger-1">
+        <div class="clay p-8 flex flex-col reveal stagger-1">
           <p class="text-sm font-medium text-muted">Free</p>
           <p class="mt-3 text-4xl font-extrabold tracking-tight">$0<span class="text-base font-medium text-muted">/mo</span></p>
           <ul class="mt-8 space-y-3 text-sm text-muted flex-1">
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span>Up to 1,000 people</li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span>5,000 emails/month</li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span>AI campaign generation</li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span><span>AI personalization <StatusLabel of="personal" /></span></li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span>Basic analytics</li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span>ulak branding</li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span>Up to 1,000 people</li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span>5,000 emails/month</li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span>AI campaign generation</li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span><span>AI personalization <StatusLabel of="personal" /></span></li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span>Basic analytics</li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span>ulak branding</li>
           </ul>
-          <a href="https://app.sendulak.com" class="mt-8 block text-center border border-primary text-primary font-medium py-3 rounded-lg hover:bg-primary/5 transition-colors">
+          <a href="https://app.sendulak.com" class="btn btn-quiet mt-8 [--clay-skew:0.6deg]">
             Start free
           </a>
         </div>
 
         <!-- Pro (recommended) -->
-        <div class="border-2 border-primary rounded-2xl p-8 flex flex-col relative reveal stagger-2">
+        <div class="clay [--clay:var(--color-marigold)] p-8 flex flex-col relative reveal stagger-2">
           <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full">Recommended</span>
-          <p class="text-sm font-medium text-muted">Pro</p>
-          <p class="mt-3 text-4xl font-extrabold tracking-tight">$79<span class="text-base font-medium text-muted">/mo</span></p>
-          <ul class="mt-8 space-y-3 text-sm text-muted flex-1">
-            <li class="flex gap-2"><span class="text-primary">&#10003;</span>Up to 10,000 people</li>
-            <li class="flex gap-2"><span class="text-primary">&#10003;</span>100,000 emails/month</li>
-            <li class="flex gap-2"><span class="text-primary">&#10003;</span>Unlimited campaigns</li>
-            <li class="flex gap-2"><span class="text-primary">&#10003;</span><span>AI personalization, up to 1,000 people per campaign <StatusLabel of="personal" /></span></li>
-            <li class="flex gap-2"><span class="text-primary">&#10003;</span>Brand voice</li>
-            <li class="flex gap-2"><span class="text-primary">&#10003;</span><span>A/B testing <StatusLabel of="abTest" /></span></li>
-            <li class="flex gap-2"><span class="text-primary">&#10003;</span>Remove ulak branding</li>
+          <p class="text-sm font-medium text-ink">Pro</p>
+          <p class="mt-3 text-4xl font-extrabold tracking-tight">$79<span class="text-base font-medium text-ink">/mo</span></p>
+          <ul class="mt-8 space-y-3 text-sm text-ink flex-1">
+            <li class="flex gap-2"><span >&#10003;</span>Up to 10,000 people</li>
+            <li class="flex gap-2"><span >&#10003;</span>100,000 emails/month</li>
+            <li class="flex gap-2"><span >&#10003;</span>Unlimited campaigns</li>
+            <li class="flex gap-2"><span >&#10003;</span><span>AI personalization, up to 1,000 people per campaign <StatusLabel of="personal" /></span></li>
+            <li class="flex gap-2"><span >&#10003;</span>Brand voice</li>
+            <li class="flex gap-2"><span >&#10003;</span><span>A/B testing <StatusLabel of="abTest" /></span></li>
+            <li class="flex gap-2"><span >&#10003;</span>Remove ulak branding</li>
           </ul>
-          <a href="https://app.sendulak.com" class="mt-8 block text-center bg-primary text-white font-medium py-3 rounded-lg hover:bg-primary-hover transition-colors">
+          <a href="https://app.sendulak.com" class="btn mt-8 [--clay-skew:0.6deg]">
             Start growing
           </a>
         </div>
 
         <!-- Scale -->
-        <div class="border border-gray-200 rounded-2xl p-8 flex flex-col reveal stagger-3">
+        <div class="clay p-8 flex flex-col reveal stagger-3">
           <p class="text-sm font-medium text-muted">Scale</p>
           <p class="mt-3 text-4xl font-extrabold tracking-tight">$299<span class="text-base font-medium text-muted">/mo</span></p>
           <ul class="mt-8 space-y-3 text-sm text-muted flex-1">
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span>Up to 50,000 people</li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span>500,000 emails/month</li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span><span>Team access <StatusLabel of="team" /></span></li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span><span>Advanced segmentation <StatusLabel of="segments" /></span></li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span><span>API access <StatusLabel of="campaignApi" /></span></li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span>Priority support</li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span>Up to 50,000 people</li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span>500,000 emails/month</li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span><span>Team access <StatusLabel of="team" /></span></li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span><span>Advanced segmentation <StatusLabel of="segments" /></span></li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span><span>API access <StatusLabel of="campaignApi" /></span></li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span>Priority support</li>
           </ul>
-          <a href="https://app.sendulak.com" class="mt-8 block text-center border border-primary text-primary font-medium py-3 rounded-lg hover:bg-primary/5 transition-colors">
+          <a href="https://app.sendulak.com" class="btn btn-quiet mt-8 [--clay-skew:0.6deg]">
             Scale your outreach
           </a>
         </div>
 
         <!-- Enterprise -->
-        <div class="border border-gray-200 rounded-2xl p-8 flex flex-col reveal stagger-3">
+        <div class="clay p-8 flex flex-col reveal stagger-3">
           <p class="text-sm font-medium text-muted">Enterprise</p>
           <p class="mt-3 text-4xl font-extrabold tracking-tight">Custom</p>
           <ul class="mt-8 space-y-3 text-sm text-muted flex-1">
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span>Unlimited audience</li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span><span>Dedicated infrastructure <StatusLabel of="enterprise" /></span></li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span><span>SSO <StatusLabel of="enterprise" /></span></li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span>SLA</li>
-            <li class="flex gap-2"><span class="text-gray-300">&#10003;</span><span>Custom integrations <StatusLabel of="enterprise" /></span></li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span>Unlimited audience</li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span><span>Dedicated infrastructure <StatusLabel of="enterprise" /></span></li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span><span>SSO <StatusLabel of="enterprise" /></span></li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span>SLA</li>
+            <li class="flex gap-2"><span class="text-good">&#10003;</span><span>Custom integrations <StatusLabel of="enterprise" /></span></li>
           </ul>
-          <a href="mailto:hello@sendulak.com?subject=Enterprise%20inquiry" class="mt-8 block text-center border border-primary text-primary font-medium py-3 rounded-lg hover:bg-primary/5 transition-colors">
+          <a href="mailto:hello@sendulak.com?subject=Enterprise%20inquiry" class="btn btn-quiet mt-8 [--clay-skew:0.6deg]">
             Talk to sales
           </a>
         </div>
