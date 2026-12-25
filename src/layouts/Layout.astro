@@ -11,13 +11,44 @@ interface Props {
   title?: string;
   description?: string;
   canonicalUrl?: string;
+  /** Set on blog posts. */
+  published?: Date;
 }
 
 const {
   title = "ulak: one campaign, a different email for everyone",
   description = defaultDescription,
   canonicalUrl = new URL(Astro.url.pathname, Astro.site).href,
+  published,
 } = Astro.props;
+
+const publisher = { "@type": "Organization", name: "ulak", url: "https://sendulak.com" };
+const structuredData = published
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: title,
+      description,
+      url: canonicalUrl,
+      datePublished: published.toISOString(),
+      author: publisher,
+      publisher,
+    }
+  : {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "ulak",
+      applicationCategory: "BusinessApplication",
+      description,
+      url: "https://sendulak.com",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        description: "Free tier available",
+      },
+      operatingSystem: "Web",
+    };
 ---
 
 <!doctype html>
@@ -34,7 +65,8 @@ const {
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? "article" : "website"} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -51,21 +83,7 @@ const {
     <meta name="twitter:image" content={new URL("/og.png", Astro.site).href} />
 
     <!-- Structured Data -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "ulak",
-      "applicationCategory": "BusinessApplication",
-      "description": description,
-      "url": "https://sendulak.com",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "Free tier available"
-      },
-      "operatingSystem": "Web"
-    })} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="bg-page text-ink antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] btn">Skip to content</a>

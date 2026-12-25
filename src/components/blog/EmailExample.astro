@@ -1,0 +1,22 @@
+---
+/** A complete example email. The body goes in the slot. */
+interface Props {
+  label: string;
+  subject: string;
+  preview: string;
+  cta?: string;
+  stock?: 'marigold' | 'sky' | 'lilac' | 'moss' | 'coral';
+}
+const { label, subject, preview, cta, stock = 'sky' } = Astro.props;
+---
+<figure data-stock={stock} class="not-prose my-8 overflow-hidden rounded-xl bg-white shadow-[inset_0_0_0_1px_var(--color-line)]">
+  <figcaption class="bg-(--stock-tint) px-6 py-3 text-sm font-semibold text-(--stock-ink)">{label}</figcaption>
+  <div class="border-b border-line px-6 py-4">
+    <p class="font-semibold">{subject}</p>
+    <p class="mt-0.5 text-muted">{preview}</p>
+  </div>
+  <div class="grid gap-4 px-6 py-6">
+    <slot />
+    {cta && <p><span class="inline-block rounded-lg bg-(--stock) px-4 py-2 font-semibold">{cta}</span></p>}
+  </div>
+</figure>

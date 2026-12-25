@@ -1,0 +1,69 @@
+---
+title: Why your emails land in spam, and what fixes it
+description: What Gmail, Yahoo and Outlook ask of senders, how to start on a new domain, and which spam advice to ignore.
+published: 2026-11-12
+---
+
+Search for spam advice and you'll find lists of forbidden words. Avoiding "free" won't save an email that people didn't ask for, or one that can't prove who sent it.
+
+Start with the two things that matter more: permission and authentication. Nothing guarantees the inbox, but these are where to spend your time.
+
+## Prove the email is yours
+
+Three DNS records do this work:
+
+- **SPF** lists the servers allowed to send for your domain.
+- **DKIM** signs each email, so changes can be detected.
+- **DMARC** tells mailboxes what to do when a message fails those checks, and can send you reports.
+
+[Gmail](https://support.google.com/a/answer/81126) asks every sender for SPF or DKIM. Above 5,000 messages a day to Gmail accounts, it asks for both, plus DMARC. [Outlook.com](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730) has similar rules for domains that send more than 5,000 a day.
+
+Set up all three even if your list is small. Then send yourself an email and open its full headers. In Gmail, choose "Show original". You want a pass for each one, on your own domain.
+
+## Email people who expect you
+
+Don't buy a list. The people on it never asked to hear from you, and the spam button is right there.
+
+Gmail recommends keeping your reported spam rate below 0.1% and never reaching 0.3%. At 0.3%, that is three complaints for every 1,000 emails. You can see your rate in [Postmaster Tools](https://postmaster.google.com/), though small senders may not have enough volume to show data.
+
+At signup, say what you'll send and how often. Then send that.
+
+## Make leaving easy
+
+Someone who can't find the unsubscribe link will use the spam button instead. That hurts you more.
+
+- Put a visible unsubscribe link in every marketing email.
+- Support one-click unsubscribe, which adds a button in the mailbox itself. Gmail requires it for marketing email above 5,000 messages a day.
+- Don't ask people to log in or explain why.
+- Stop quickly. [Yahoo](https://senders.yahooinc.com/best-practices/) gives bulk senders two days.
+
+Remove addresses that permanently bounce, too.
+
+## Start slowly on a new domain
+
+A new domain has no history. Sending to your whole list on day one looks like what a spammer would do.
+
+Begin with the people most likely to want the email, such as recent signups and active customers. Send at a steady pace and grow while bounces and complaints stay low. There is no magic number of days.
+
+Skip services that fake opens and replies to "warm up" your domain. Real email to people who want it is the warm-up.
+
+## Ignore the folklore
+
+| You may have heard | What to do instead |
+| --- | --- |
+| Certain words send you to spam | Write an honest subject. Never fake a "Re:" or "Fwd:". |
+| You need a perfect image-to-text ratio | Keep the main message in text, so it works with images off. |
+| More than a few links is too many | Use as many as the email needs. Avoid link shorteners and labels that mislead. |
+| “Delivered” means it reached the inbox | It means the server accepted it. It may still be in spam. |
+
+## If you're in spam today
+
+1. Check SPF, DKIM and DMARC on a real email you sent.
+2. Pause sends to people who haven't engaged in a long time.
+3. Look at bounces and complaints for each mailbox provider. A problem only at Gmail needs a different fix from a problem everywhere.
+4. Test the unsubscribe link yourself.
+5. Restart with your most active readers, and grow from there.
+
+<UlakNote title="Get the basics covered">
+ulak sends from your own domain once you verify it, so your emails go out as you. Every campaign includes one-click unsubscribe, and people who leave stay out. You also see bounces for each campaign. Permission is still your part: bring a list of people who asked to hear from you.
+</UlakNote>

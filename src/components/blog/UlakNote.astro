@@ -1,0 +1,10 @@
+---
+/** Closing note on where ulak fits. Label unfinished features with StatusLabel. */
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<aside class="mt-14 rounded-xl bg-surface p-6 md:p-8" aria-labelledby="ulak-note">
+  <h2 id="ulak-note" class="mt-0!">{title}</h2>
+  <slot />
+  <a href="https://app.sendulak.com" class="btn not-prose mt-6">Start free</a>
+</aside>

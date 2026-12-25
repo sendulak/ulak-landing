@@ -1,0 +1,19 @@
+/* Styles for blog posts written in MDX. Components opt out with .not-prose. */
+.article { font-size: 1.125rem; line-height: 1.7; }
+.article > * + *, .article aside > * + * { margin-top: 1.25rem; }
+.article :is(h2, h3):not(.not-prose *) { font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
+.article h2:not(.not-prose *) { margin-top: 3rem; font-size: 1.75rem; }
+.article > .not-prose { margin-block: 1.75rem; }
+.article > aside { margin-top: 3.5rem; }
+.article h3:not(.not-prose *) { margin-top: 2rem; font-size: 1.3rem; }
+.article :is(h2, h3) + * { margin-top: 0.75rem; }
+.article a:not(.not-prose, .not-prose *) { text-decoration: underline; text-decoration-color: var(--color-muted); text-underline-offset: 4px; transition: text-decoration-color 150ms ease; }
+.article a:not(.not-prose, .not-prose *):hover { text-decoration-color: var(--color-ink); }
+.article :is(ul, ol):not(.not-prose *) { display: grid; gap: 0.6rem; padding-left: 1.4rem; }
+.article ul:not(.not-prose *) { list-style: disc; }
+.article ol:not(.not-prose *) { list-style: decimal; }
+.article li::marker { color: var(--color-muted); }
+.article table { display: block; overflow-x: auto; font-size: 1rem; line-height: 1.5; }
+.article :is(th, td) { min-width: 9rem; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: top; }
+.article th { font-weight: 600; }
+.article code { font-size: 0.9em; }

@@ -4,11 +4,12 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import svelte from '@astrojs/svelte';
+import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://sendulak.com',
-  integrations: [sitemap(), svelte()],
+  integrations: [sitemap(), svelte(), mdx({ gfm: true })],
   vite: {
     // Bun can install two copies of the same Vite version, whose plugin types differ in name only.
     plugins: [/** @type {any} */ (tailwindcss())],

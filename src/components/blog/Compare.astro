@@ -1,0 +1,18 @@
+---
+/** Two versions of the same message, as an inbox shows them. */
+interface Line { subject: string; preview?: string }
+interface Props { before: Line; after: Line }
+const { before, after } = Astro.props;
+const rows = [{ label: 'Before', ...before }, { label: 'After', ...after }];
+---
+<dl class="not-prose my-8 overflow-hidden rounded-xl bg-white shadow-[inset_0_0_0_1px_var(--color-line)]">
+  {rows.map((row, i) => (
+    <div class:list={['grid gap-1 p-5 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-4', i > 0 && 'border-t border-line']}>
+      <dt class:list={['text-sm font-semibold sm:pt-0.5', i > 0 ? 'text-good' : 'text-muted']}>{row.label}</dt>
+      <dd>
+        <p class:list={['font-semibold', i === 0 && 'text-muted']}>{row.subject}</p>
+        {row.preview && <p class="mt-0.5 text-muted">{row.preview}</p>}
+      </dd>
+    </div>
+  ))}
+</dl>
