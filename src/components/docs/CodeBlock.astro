@@ -1,0 +1,14 @@
+---
+interface Props {
+  code: string;
+  /** Says what the example shows. */
+  label: string;
+}
+
+const { code, label } = Astro.props;
+---
+
+<figure class="clay-box overflow-hidden">
+  <figcaption class="border-b border-line px-5 py-3 text-sm font-medium text-ink">{label}</figcaption>
+  <pre class="overflow-x-auto bg-ink p-5 font-mono text-sm leading-relaxed text-gray-300" tabindex="0"><code>{code}</code></pre>
+</figure>

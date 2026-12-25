@@ -1,0 +1,189 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import CodeBlock from "../../components/docs/CodeBlock.astro";
+import DocTable from "../../components/docs/DocTable.astro";
+
+const sections = [
+  ["start", "Make your first emails"],
+  ["edit", "Edit an email"],
+  ["variables", "Variables"],
+  ["components", "Components"],
+  ["send", "Send from your app"],
+  ["security", "Security emails"],
+  ["agent", "Build them with your own agent"],
+];
+
+const curl = `curl -X POST https://app.sendulak.com/api/v1/send \\
+  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "templateId": "YOUR_TEMPLATE_ID",
+    "to": "person@example.com",
+    "variables": { "code": "042917", "expiry_minutes": "10" }
+  }'`;
+
+const javascript = `const response = await fetch("https://app.sendulak.com/api/v1/send", {
+  method: "POST",
+  headers: {
+    Authorization: \`Bearer \${process.env.ULAK_API_KEY}\`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    templateId: "YOUR_TEMPLATE_ID",
+    to: user.email,
+    variables: { code, expiry_minutes: "10" },
+  }),
+});
+const { data, error } = await response.json();
+if (!response.ok) throw new Error(error);`;
+
+const answer = `{
+  "data": {
+    "emailId": "...",
+    "messageId": "...",
+    "templateVersion": "3"
+  }
+}`;
+
+const fields = [
+  ["templateId", "Required. Press Copy ID next to the email on the Transactional page."],
+  ["to", "Required. One email address."],
+  ["variables", "The values for this email. Every value must be text, so send \"10\", not 10."],
+  ["htmlVariables", "Names of variables that hold HTML you made. All other values show as plain text."],
+  ["from.name", "Another sender name for this email."],
+  ["from.replyTo", "Another address for replies."],
+];
+
+const errors = [
+  ["400", "A field or a required variable is missing, the email is not published, nothing is set up to send from, or the person cannot be emailed because of an earlier bounce or complaint. The error text says which."],
+  ["401", "The API key is missing or wrong."],
+  ["403", "The key may not send, or the email belongs to another account."],
+  ["404", "No email has this ID."],
+  ["429", "More than 60 calls in a minute with one key. Wait, then try again."],
+];
+
+const link = "text-primary underline underline-offset-2 hover:text-primary-hover transition-colors";
+---
+
+<Layout title="product emails — ulak docs" description="make welcome, sign-in code, password reset and receipt emails in your brand, then send them from your app with the ulak API.">
+  <Nav />
+  <main id="main" class="pt-28 pb-20 md:pt-36 md:pb-28">
+    <div class="max-w-3xl mx-auto px-6">
+      <a href="/docs" class={link}>All docs</a>
+      <h1 class="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">Product emails</h1>
+      <p class="mt-4 text-lg text-muted">The emails your app sends one at a time: welcomes, sign-in codes, password resets and receipts. In ulak they are on the Transactional page.</p>
+
+      <nav aria-label="On this page" class="clay-dent mt-10 p-5">
+        <ul class="grid gap-2 sm:grid-cols-2">
+          {sections.map(([id, title]) => <li><a href={`#${id}`} class={link}>{title}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="docs mt-16 space-y-16">
+        <section id="start">
+          <h2>Make your first emails</h2>
+          <ol>
+            <li><strong>Fill in your brand.</strong> On the Brand page, add your name, logo, main color and address. ulak puts them in every email.</li>
+            <li><strong>Pick a style.</strong> Go to Transactional, then Ready-made emails. All eight styles are shown in your brand.</li>
+            <li><strong>Pick your emails.</strong> Welcome, sign-in code and password reset are already selected. There are ten in total.</li>
+            <li><strong>Check and create.</strong> Look at each one on desktop, on a phone and in dark mode, then create the drafts.</li>
+            <li><strong>Publish.</strong> Open each email, send yourself a test, then press Save and publish.</li>
+          </ol>
+          <p>You need a verified domain or a connected sending account to send, tests included.</p>
+          <p>Come back to the same page to add more emails. The ones you have stay as they are. You can change the style until you edit or publish something. After that it is fixed, and new emails match it.</p>
+          <p>Trial ending is for trials that stop without a charge. If yours renews by itself, rewrite it with the price, the date and how to cancel.</p>
+        </section>
+
+        <section id="edit">
+          <h2>Edit an email</h2>
+          <p>Click a block to change it, or drag in a new one. Besides text, images and buttons there are blocks for a code, for rows such as a receipt, and for a short note.</p>
+          <ul>
+            <li><strong>Preview text</strong> is what inboxes show after the subject.</li>
+            <li><strong>Styles</strong> holds the colors for light and dark mode.</li>
+            <li><strong>Images off</strong>, in the preview, shows what people see when their mail app hides images. Give each image alt text, so its meaning is not lost.</li>
+            <li><strong>Save draft</strong> changes nothing for your users. Your app always sends the published version.</li>
+            <li><strong>Published versions</strong> lists older versions. Open one in the editor, then publish it to use it.</li>
+          </ul>
+        </section>
+
+        <section id="variables">
+          <h2>Variables</h2>
+          <p>Text such as <code>{"{{code}}"}</code> is filled in when your app sends the email. ulak finds the variables in an email and lists them beside the editor.</p>
+          <ul>
+            <li><strong>Required</strong> means the email is not sent without a value.</li>
+            <li><strong>Default value</strong> is used when your app sends nothing.</li>
+            <li>If a variable is not required and has no default, it is left empty.</li>
+          </ul>
+          <p>You don't send <code>{"{{unsubscribe_url}}"}</code>. ulak fills it in.</p>
+        </section>
+
+        <section id="components">
+          <h2>Components</h2>
+          <p>Ready-made emails share a header, main button, link fallback, security note, sign-off and footer. Change one once and every email that uses it follows.</p>
+          <ol>
+            <li>Go to Components and open one.</li>
+            <li>Make your change and press Review and publish.</li>
+            <li>Check every live email it changes, on desktop, on a phone and in dark mode.</li>
+            <li>Publish. All the emails change together, or none do.</li>
+          </ol>
+          <p>Unfinished edits in an email stay unpublished. ulak stops you if a component needs a variable that a live email doesn't have. Add it to that email with a default value and publish the email first.</p>
+          <p>To change a component in one email only, click it in that email:</p>
+          <ul>
+            <li><strong>Its own text:</strong> change the button text or link for this email. It still follows the component.</li>
+            <li><strong>Detach:</strong> make a normal copy that you can edit freely. It stops following the component.</li>
+          </ul>
+          <p>Editing the code of an email also separates it from its components.</p>
+          <p>To make your own, name it on the Components page, or click any block in an email and choose Make a component. You can delete a component once no email uses it.</p>
+        </section>
+
+        <section id="send">
+          <h2>Send from your app</h2>
+          <p>Create a key under Settings, API keys. It is shown once. Keep it on your server, never in a browser or a mobile app.</p>
+          <CodeBlock label="Send a sign-in code" code={curl} />
+          <CodeBlock label="The same in JavaScript, on your server" code={javascript} />
+          <CodeBlock label="Answer" code={answer} />
+          <DocTable head={["Field", "What it does"]} rows={fields} code />
+          <h3>Errors</h3>
+          <p>Errors come back as <code>{'{ "error": "..." }'}</code>.</p>
+          <DocTable head={["Status", "Why"]} rows={errors} />
+          <p>Each successful call sends an email. Don't repeat a call that worked.</p>
+        </section>
+
+        <section id="security">
+          <h2>Security emails</h2>
+          <p>Codes and private links need more care. For an email marked Security email, ulak:</p>
+          <ul>
+            <li>does not track opens or clicks</li>
+            <li>adds no unsubscribe header</li>
+            <li>keeps the filled-in subject out of your send log</li>
+          </ul>
+          <p>Ready-made emails with a code or a private link are marked already. So are your own emails of type Password reset or Invite. For others, such as your own sign-in code email, tick Security email in the editor.</p>
+          <p>For every product email, the send log lists which variables were used, never their values.</p>
+        </section>
+
+        <section id="agent">
+          <h2>Build them with your own agent</h2>
+          <p>Each style has a Copy agent prompt button, on the Brand page and on Ready-made emails. It copies the full design, the text of all ten emails and your brand. Paste it into Claude, Cursor or another agent.</p>
+          <p>An agent writes HTML, so its emails don't use your components. If it rewrites a ready-made email, that email stops following them.</p>
+        </section>
+      </div>
+
+      <p class="mt-16 text-muted">Stuck? Write to <a href="mailto:support@sendulak.com" class={link}>support@sendulak.com</a>.</p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  @reference "../../styles/global.css";
+
+  .docs section { @apply space-y-4 text-muted leading-relaxed; scroll-margin-top: 6rem; }
+  .docs h2 { @apply text-2xl font-bold tracking-tight text-ink; }
+  .docs h3 { @apply pt-4 text-lg font-semibold text-ink; }
+  .docs strong { @apply font-semibold text-ink; }
+  .docs section > ol { @apply list-decimal space-y-3 pl-5; }
+  .docs section > ul { @apply list-disc space-y-2 pl-5; }
+  .docs section > p code { @apply font-mono text-sm text-ink; }
+</style>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  head: string[];
+  /** The first cell of each row is shown as code when `code` is set. */
+  rows: string[][];
+  code?: boolean;
+}
+
+const { head, rows, code = false } = Astro.props;
+---
+
+<div class="clay-box overflow-x-auto" tabindex="0" role="region" aria-label={head.join(", ")}>
+  <table class="w-full text-left text-sm">
+    <thead>
+      <tr class="border-b border-line bg-surface">
+        {head.map((cell) => <th scope="col" class="p-4 font-semibold text-ink">{cell}</th>)}
+      </tr>
+    </thead>
+    <tbody class="text-muted">
+      {rows.map(([first, ...rest]) => (
+        <tr class="border-b border-line align-top last:border-0">
+          <th scope="row" class="p-4 font-medium text-ink">{code ? <code class="font-mono">{first}</code> : first}</th>
+          {rest.map((cell) => <td class="min-w-48 p-4">{cell}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -3,6 +3,16 @@ import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import StatusLabel from "../components/StatusLabel.svelte";
+import CodeBlock from "../components/docs/CodeBlock.astro";
+
+const sendExample = `curl -X POST https://app.sendulak.com/api/v1/send \\
+  -H "Authorization: Bearer YOUR_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "templateId": "YOUR_TEMPLATE_ID",
+    "to": "person@example.com",
+    "variables": { "code": "042917", "expiry_minutes": "10" }
+  }'`;
 ---
 
 <Layout title="docs — ulak" description="get started with ulak. learn how to connect your data, create campaigns, and send personalized emails.">
@@ -74,20 +84,23 @@ import StatusLabel from "../components/StatusLabel.svelte";
           </div>
         </section>
 
+        <!-- Product emails -->
+        <section class="reveal">
+          <h2 class="text-2xl font-bold tracking-tight">Product emails</h2>
+          <div class="mt-6 space-y-4 text-muted leading-relaxed">
+            <p>Welcomes, sign-in codes, password resets and receipts, ready-made in your brand. Change the header or footer once, and every email follows.</p>
+            <p><a href="/docs/product-emails" class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors">Set up product emails</a></p>
+          </div>
+        </section>
+
         <!-- API -->
         <section class="reveal">
-          <h2 class="text-2xl font-bold tracking-tight">API <StatusLabel of="campaignApi" class="ml-1" /></h2>
+          <h2 class="text-2xl font-bold tracking-tight">API</h2>
           <div class="mt-6 space-y-4 text-muted leading-relaxed">
-            <p>Available on the Scale plan. Send campaigns programmatically, sync audiences, and pull analytics.</p>
-            <div class="clay-box overflow-hidden">
-              <div class="bg-ink text-gray-300 p-5 text-sm font-mono leading-relaxed">
-                <p class="text-muted"># create a campaign</p>
-                <p>curl -X POST https://api.sendulak.com/v1/campaigns \</p>
-                <p class="pl-4">-H "Authorization: Bearer YOUR_API_KEY" \</p>
-                <p class="pl-4">-d '&#123;"prompt": "announce our new feature"&#125;'</p>
-              </div>
-            </div>
-            <p>Full API reference coming soon.</p>
+            <p>Send a product email from your app with one call. Create a key under Settings, API keys.</p>
+            <CodeBlock label="Send a published email" code={sendExample} />
+            <p><a href="/docs/product-emails#send" class="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors">See every field and error</a></p>
+            <p><StatusLabel of="campaignApi" name="Campaigns, audiences and analytics through the API, on the Scale plan." /></p>
           </div>
         </section>
 
