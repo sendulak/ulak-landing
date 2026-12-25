@@ -11,6 +11,8 @@ const sections = [
   ["variables", "Variables"],
   ["components", "Components"],
   ["send", "Send from your app"],
+  ["published", "Read published emails"],
+  ["webhooks", "Know when an email is published"],
   ["security", "Security emails"],
   ["agent", "Build them with your own agent"],
 ];
@@ -18,6 +20,7 @@ const sections = [
 const curl = `curl -X POST https://app.sendulak.com/api/v1/send \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json" \\
+  -H "Idempotency-Key: sign-in-8f2c1a" \\
   -d '{
     "templateId": "YOUR_TEMPLATE_ID",
     "to": "person@example.com",
@@ -29,6 +32,7 @@ const javascript = `const response = await fetch("https://app.sendulak.com/api/v
   headers: {
     Authorization: \`Bearer \${process.env.ULAK_API_KEY}\`,
     "Content-Type": "application/json",
+    "Idempotency-Key": signInAttempt.id,
   },
   body: JSON.stringify({
     templateId: "YOUR_TEMPLATE_ID",
@@ -53,15 +57,47 @@ const fields = [
   ["variables", "The values for this email. Every value must be text, so send \"10\", not 10."],
   ["htmlVariables", "Names of variables that hold HTML you made. All other values show as plain text."],
   ["from.name", "Another sender name for this email."],
+  ["from.address", "The address to send from. Its domain must be verified in ulak or belong to a connected sending account. Without it, ulak uses your default."],
+  ["from.senderId", "One connected sending account, when more than one can send from the address."],
   ["from.replyTo", "Another address for replies."],
 ];
+
+const published = `curl https://app.sendulak.com/api/v1/templates/YOUR_TEMPLATE_ID \\
+  -H "Authorization: Bearer YOUR_API_KEY"`;
+
+const publishedAnswer = `{
+  "data": {
+    "id": "...",
+    "name": "Sign-in code",
+    "version": 3,
+    "versionId": "...",
+    "publishedAt": "2026-12-25T09:00:00.000Z",
+    "critical": true,
+    "variables": [{ "name": "code", "required": true, "defaultValue": "" }],
+    "subject": "Your sign-in code",
+    "previewText": "",
+    "html": "<!DOCTYPE html>...",
+    "plainText": null,
+    "fromName": "",
+    "replyTo": ""
+  }
+}`;
+
+const webhook = `{
+  "id": "evt_...",
+  "type": "template.published",
+  "createdAt": "2026-12-25T09:00:00.000Z",
+  "data": { "templateId": "...", "name": "Sign-in code", "version": 3, "versionId": "..." }
+}`;
 
 const errors = [
   ["400", "A field or a required variable is missing, the email is not published, nothing is set up to send from, or the person cannot be emailed because of an earlier bounce or complaint. The error text says which."],
   ["401", "The API key is missing or wrong."],
   ["403", "The key may not send, or the email belongs to another account."],
   ["404", "No email has this ID."],
-  ["429", "More than 60 calls in a minute with one key. Wait, then try again."],
+  ["409", "The idempotency key is in use, was used for a different email, or belongs to an email that may already have been sent. The error text says which."],
+  ["429", "More than 300 calls in a minute with one key. The Retry-After header says how many seconds to wait."],
+  ["500, 503", "Something broke, or the sending account did not answer clearly. The email may have been sent."],
 ];
 
 const link = "text-primary underline underline-offset-2 hover:text-primary-hover transition-colors";
@@ -148,7 +184,31 @@ const link = "text-primary underline underline-offset-2 hover:text-primary-hover
           <h3>Errors</h3>
           <p>Errors come back as <code>{'{ "error": "..." }'}</code>.</p>
           <DocTable head={["Status", "Why"]} rows={errors} />
-          <p>Each successful call sends an email. Don't repeat a call that worked.</p>
+          <h3>Try again safely</h3>
+          <p>Without an <code>Idempotency-Key</code>, each successful call sends an email. With one, ulak sends at most one email per key in 24 hours, so you can repeat a call that timed out.</p>
+          <ul>
+            <li>Use a new key for each email, such as the ID of the sign-in attempt. It can have up to 255 characters.</li>
+            <li>A repeat gets the first answer again, with <code>"repeated": true</code>.</li>
+            <li>If the email was certainly not sent, the same key works again.</li>
+            <li>If ulak can't tell, you get a 409. Use a new key only if a second email is better than none.</li>
+          </ul>
+        </section>
+
+        <section id="published">
+          <h2>Read published emails</h2>
+          <p>Your app can fetch the live version of an email, for example to keep a copy as a backup. Drafts and unpublished edits are never included. The key you send with works here too.</p>
+          <CodeBlock label="One email" code={published} />
+          <CodeBlock label="Answer" code={publishedAnswer} />
+          <p>Leave out the ID to list all published emails, without their content.</p>
+          <p>The HTML still has its <code>{"{{variables}}"}</code>. If you send it yourself, fill them in and escape the values.</p>
+        </section>
+
+        <section id="webhooks">
+          <h2>Know when an email is published</h2>
+          <p>Add an https address under Settings, Webhooks. ulak calls it each time an email is published, also when a component changes it. Then fetch the new version.</p>
+          <CodeBlock label="What ulak sends" code={webhook} />
+          <p>Check that a call is from ulak with the signing secret. The <code>webhook-id</code>, <code>webhook-timestamp</code> and <code>webhook-signature</code> headers follow the <a href="https://www.standardwebhooks.com" class={link}>Standard Webhooks</a> format, which has libraries for most languages.</p>
+          <p>Answer with a 2xx status within 10 seconds. Otherwise ulak tries again, up to six times in total. The same event can arrive twice and events can arrive out of order, so compare versions.</p>
         </section>
 
         <section id="security">
@@ -166,6 +226,7 @@ const link = "text-primary underline underline-offset-2 hover:text-primary-hover
         <section id="agent">
           <h2>Build them with your own agent</h2>
           <p>Each style has a Copy agent prompt button, on the Brand page and on Ready-made emails. It copies the full design, the text of all ten emails and your brand. Paste it into Claude, Cursor or another agent.</p>
+          <p>An agent connected on the Agent page can also set up sending for you. With the setup permission it can connect Cloudflare or another account, publish emails and add webhooks. To send emails itself it has to ask, and you press Allow once on the Agent page.</p>
           <p>An agent writes HTML, so its emails don't use your components. If it rewrites a ready-made email, that email stops following them.</p>
         </section>
       </div>
