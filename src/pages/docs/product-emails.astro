@@ -10,6 +10,7 @@ const sections = [
   ["edit", "Edit an email"],
   ["variables", "Variables"],
   ["components", "Components"],
+  ["cloudflare", "Send through Cloudflare"],
   ["send", "Send from your app"],
   ["published", "Read published emails"],
   ["webhooks", "Know when an email is published"],
@@ -174,6 +175,27 @@ const link = "text-primary underline underline-offset-2 hover:text-primary-hover
           <p>To make your own, name it on the Components page, or click any block in an email and choose Make a component. You can delete a component once no email uses it.</p>
         </section>
 
+        <section id="cloudflare">
+          <h2>Send through Cloudflare</h2>
+          <p>Emails from your app can go out through your own Cloudflare account. Campaigns always use the domains you verified in ulak.</p>
+          <ol>
+            <li>In Cloudflare, open Email Service, Email Sending, and add the domain you want to send from. If the domain has no DMARC record, Cloudflare adds one that rejects mail from services that are not authenticated. If you also send from this domain elsewhere, check that first.</li>
+            <li>Create an <a href="https://dash.cloudflare.com/profile/api-tokens" class={link}>API token</a> with these permissions: Zone: Read, Email Sending: Edit and DNS: Edit. Cloudflare may say Write instead of Edit.</li>
+            <li>Under Zone Resources, choose Include, Specific zone, and your domain. This also covers its subdomains. Add a line for each other domain you send from.</li>
+            <li>In ulak, open Sending, connect Cloudflare with the token, and check that your domain is listed. If ulak asks for an account ID, use the account that holds the domain.</li>
+            <li>To send all your product emails this way, press Make default.</li>
+          </ol>
+          <h3>Which addresses can send</h3>
+          <ul>
+            <li>The part after the @ must be a domain listed next to Cloudflare on the Sending page. <code>example.com</code> and <code>mail.example.com</code> count separately, so turn on Email Sending for each.</li>
+            <li>Any name before the @ works. Set <code>from.address</code> when you send. Without it, ulak uses noreply@ the first domain in the list.</li>
+            <li>Email Routing only receives and forwards mail. It does not let a domain send to your customers.</li>
+            <li>To email anyone, your Cloudflare account needs the Workers Paid plan. The free plan only reaches addresses you verified in Cloudflare.</li>
+          </ul>
+          <h3>If your domain is not listed</h3>
+          <p>Usually the token has no Zone: Read permission or does not include the domain under Zone Resources, or Email Sending is off for that domain. Fix it in Cloudflare, then press Check again in ulak. Changing a token's permissions keeps the same token, so you don't have to paste it again.</p>
+        </section>
+
         <section id="send">
           <h2>Send from your app</h2>
           <p>Create a key under Settings, API keys. It is shown once. Keep it on your server, never in a browser or a mobile app.</p>
@@ -226,7 +248,8 @@ const link = "text-primary underline underline-offset-2 hover:text-primary-hover
         <section id="agent">
           <h2>Build them with your own agent</h2>
           <p>Each style has a Copy agent prompt button, on the Brand page and on Ready-made emails. It copies the full design, the text of all ten emails and your brand. Paste it into Claude, Cursor or another agent.</p>
-          <p>An agent connected on the Agent page can also set up sending for you. With the setup permission it can connect Cloudflare or another account, publish emails and add webhooks. To send emails itself it has to ask, and you press Allow once on the Agent page.</p>
+          <p>An agent connected on the Agent page can also set up sending for you. With the setup permission it can connect Cloudflare or another account, publish emails and add webhooks. To send emails itself it needs the transactional permission. Tick it when you create the key, or press Allow once on the Agent page when the agent asks.</p>
+          <p>With both permissions the agent can also create a sending key for your app and store it on your server. Secrets move through a link that works once, so they stay out of the conversation.</p>
           <p>An agent writes HTML, so its emails don't use your components. If it rewrites a ready-made email, that email stops following them.</p>
         </section>
       </div>
