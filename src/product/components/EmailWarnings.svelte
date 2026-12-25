@@ -20,15 +20,27 @@
 			results.push({ type: 'error', message: 'Missing unsubscribe link' });
 		}
 
-		const linkCount = (content.match(/<a\s/gi) || []).length;
-		if (linkCount > 10) {
-			results.push({ type: 'warning', message: `Too many links (${linkCount}). May trigger spam filters.` });
-		}
-
-		const spamWords = ['free', 'winner', 'congratulations', 'act now', 'limited time', 'buy now', 'click here', 'no obligation'];
-		for (const word of spamWords) {
-			if (lower.includes(word)) {
-				results.push({ type: 'warning', message: `Spammy word detected: "${word}"` });
+		// Word lists and link counts say little about spam. Links people can't judge are a real problem.
+		const links = [...content.matchAll(/<a\s([^>]*)>([\s\S]*?)<\/a>/gi)].map(([, attrs, inner]) => ({
+			href: attrs.match(/href\s*=\s*["']?([^"'\s>]+)/i)?.[1] ?? '',
+			label: inner
+				.replace(/<[^>]*>/g, ' ')
+				.replace(/\s+/g, ' ')
+				.trim()
+		}));
+		for (const { href, label } of links) {
+			if (/^(click here|here|this link)[.!]?$/i.test(label)) {
+				results.push({
+					type: 'warning',
+					message: `"${label}" doesn't say where the link goes. Name the action instead.`
+				});
+			}
+			const shortener = href.match(/^https?:\/\/(bit\.ly|tinyurl\.com|goo\.gl|t\.co|ow\.ly)\//i);
+			if (shortener) {
+				results.push({
+					type: 'warning',
+					message: `Short link (${shortener[1]}) hides where it goes. Use the full address.`
+				});
 			}
 		}
 
