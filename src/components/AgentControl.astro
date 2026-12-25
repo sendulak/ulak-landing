@@ -1,0 +1,14 @@
+---
+import AgentDemo from './demo/AgentDemo.svelte';
+import StatusLabel from './StatusLabel.svelte';
+---
+<section class="border-y border-line bg-white py-20 md:py-28" aria-labelledby="agent-title">
+  <div class="shell grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-14">
+    <div>
+      <h2 id="agent-title" class="heading">Tell it, or let your agent draft it</h2>
+      <StatusLabel of="agent" class="mt-4" />
+      <p class="mt-5 max-w-[42ch] text-lg text-muted">Connect an MCP client that can send an API key. It edits the same email you do, and you can take over at any point. It can ask to send, but only you can press Send.</p>
+    </div>
+    <AgentDemo client:visible />
+  </div>
+</section>

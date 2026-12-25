@@ -1,42 +1,120 @@
 ---
+import Icon from './Icon.astro';
+import StatusLabel from './StatusLabel.svelte';
+const labels = [['header', 'Header'], ['image', 'Image'], ['text', 'Text'], ['button', 'Button'], ['footer', 'Footer']];
+const instructions = [
+  { id: 'maya', label: 'Write it for Maya', icon: 'person', said: 'Rewritten for Maya.' },
+  { id: 'short', label: 'Make it shorter', icon: 'shorter', said: 'Shortened the text.' },
+  { id: 'photo', label: 'Lead with the photo', icon: 'photo', said: 'Moved the photo to the top.' },
+  { id: 'button', label: 'Bigger button', icon: 'grow', said: 'Made the button bigger.' },
+] as const;
 ---
+<section class="hero-track relative" id="hero">
+  <div class="hero-stage sticky top-0 h-svh min-h-[38rem] overflow-hidden">
+    <canvas class="hero-canvas absolute inset-0 size-full opacity-0 transition-opacity duration-300" aria-hidden="true"></canvas>
+    <div class="absolute inset-0 max-[1359px]:hidden" aria-hidden="true">
+      {labels.map(([id, text]) => (
+        <span data-layer={id} class="hero-label absolute left-0 top-0 flex items-center text-[0.8rem] font-semibold opacity-0 will-change-transform">
+          <span class="rounded-md bg-white px-2.5 py-1 shadow-[inset_0_0_0_1px_var(--color-line)]">{text}</span>
+          <span class="h-px w-10 bg-ink"></span><span class="size-1.5 rounded-full bg-ink"></span>
+        </span>
+      ))}
+    </div>
 
-<section class="pt-28 pb-20 md:pt-36 md:pb-28">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid md:grid-cols-[5fr_7fr] gap-10 md:gap-12 items-center">
-      <div class="max-w-lg hero-enter">
-        <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[0.95] tracking-tight text-balance">
-          One campaign.<br />
-          <span class="text-muted">Thousands of unique emails.</span>
-        </h1>
-        <p class="mt-6 text-lg text-muted leading-relaxed max-w-[42ch]">
-          ulak writes a different email for every person on your list. Same campaign, but each one reads like you wrote it yourself.
-        </p>
-        <div class="mt-8 flex items-center gap-4">
-          <a href="https://app.sendulak.com" class="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-hover transition-colors">
-            Start sending <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="mailto:hello@sendulak.com?subject=Demo%20request" class="text-muted hover:text-ink font-medium px-4 py-3 transition-colors">
-            Book a demo
-          </a>
+    <div class="hero-content shell relative grid h-full grid-rows-[auto_1fr_auto] gap-x-6 pt-20 pb-6 xl:grid-rows-1 xl:items-center xl:pt-16 xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)_18.5rem]">
+      <div>
+        <h1 class="text-[clamp(2.35rem,4.2vw,4rem)] font-bold leading-[0.97] tracking-[-0.045em]">One campaign. A&nbsp;different email for everyone on your list.</h1>
+        <p class="mt-4 max-w-[34ch] text-lg text-muted xl:mt-6 xl:text-xl">Tell ulak what to send, or let your agent draft it.</p>
+        <p class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted empty:hidden"><StatusLabel of="personal" name="Personal versions" /><StatusLabel of="agent" name="Agent control" /></p>
+        <div class="mt-5 flex items-center gap-6 xl:mt-8">
+          <a href="https://app.sendulak.com" class="btn">Start sending <Icon name="arrow" /></a>
+          <a href="#tool" class="font-semibold underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:decoration-ink">See the tool</a>
         </div>
-        <p class="mt-10 text-sm text-muted">
-          Connects to Stripe, HubSpot, Salesforce, or any CSV.
-        </p>
       </div>
 
-      <div class="flex justify-center md:justify-end hero-enter-image">
-        <img
-          src="/hero-messenger.png"
-          alt="An ulak messenger on horseback scattering hundreds of personalized letters into the wind"
-          width="800"
-          height="533"
-          class="w-full"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
+      <div class="hero-anchor relative min-h-0 xl:h-[82%]">
+        <img src="/hero-poster.webp" alt="An email separated into its header, image, text, button and footer" class="hero-poster absolute inset-0 size-full scale-[1.2] object-contain md:scale-[1.4] transition-opacity duration-300" width="1200" height="1200" fetchpriority="high" />
+      </div>
+
+      <div class="xl:rounded-xl xl:bg-white xl:p-4 xl:shadow-[inset_0_0_0_1px_var(--color-line)]">
+        <h2 class="text-sm font-semibold lg:text-base" id="instructions-title">Give it an instruction</h2>
+        <div class="mt-2 grid grid-cols-2 gap-2 md:grid-cols-4 xl:mt-3 xl:grid-cols-1" role="group" aria-labelledby="instructions-title">
+          {instructions.map(({ id, label, icon, said }) => (
+            <button type="button" data-instruction={id} data-said={said} aria-pressed="false" class="instruction flex min-h-11 items-center gap-2 rounded-lg bg-surface px-3 text-left text-[0.85rem] font-semibold leading-tight transition-[background-color,color,transform] duration-150 hover:bg-line active:scale-[0.98] aria-pressed:bg-ink aria-pressed:text-white lg:gap-3 lg:text-[0.95rem]">
+              <Icon name={icon} class="size-[1.1rem] shrink-0" />{label}
+            </button>
+          ))}
+        </div>
+        <p class="hero-status mt-3 min-h-5 text-sm text-muted max-xl:sr-only" role="status">Click one. The email changes.</p>
       </div>
     </div>
+
+    <p class="hero-caption pointer-events-none absolute inset-x-5 bottom-8 mx-auto w-fit max-w-xl rounded-xl bg-ink px-6 py-4 text-center text-lg font-semibold text-white opacity-0 md:bottom-12 md:text-2xl md:tracking-[-0.02em]" aria-hidden="true">
+      Everyone on your list gets their own.<StatusLabel of="personal" class="ml-3" />
+    </p>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.scene-ready) .hero-track { height: 300vh; }
+  }
+  :global(.scene-ready) .hero-canvas { opacity: 1; }
+  :global(.scene-ready) .hero-poster { opacity: 0; }
+</style>
+
+<script>
+  import { initialState, type InstructionId } from '../scene/emailState';
+
+  const find = <T extends Element>(selector: string): T => {
+    const element = document.querySelector<T>(selector);
+    if (!element) throw new Error(`Missing ${selector}`);
+    return element;
+  };
+  const track = find<HTMLElement>('.hero-track');
+  const content = find<HTMLElement>('.hero-content');
+  const caption = find<HTMLElement>('.hero-caption');
+  const status = find<HTMLElement>('.hero-status');
+  const canvas = find<HTMLCanvasElement>('.hero-canvas');
+  let state = { ...initialState };
+  let apply: ((next: typeof state) => void) | undefined;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-instruction]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.dataset.instruction as InstructionId;
+      state = { ...state, [id]: !state[id] };
+      button.setAttribute('aria-pressed', String(state[id]));
+      status.textContent = state[id] ? (button.dataset.said ?? '') : 'Undone.';
+      apply?.(state);
+    });
+  });
+
+  const onProgress = (p: number): void => {
+    const fade = Math.min(1, p / 0.12);
+    content.style.opacity = String(1 - fade);
+    content.style.transform = `translateY(${-40 * fade}px)`;
+    content.inert = fade > 0.9;
+    const shown = Math.min(1, Math.max(0, (p - 0.6) / 0.08));
+    caption.style.opacity = String(shown);
+    caption.style.transform = `translateY(${(1 - shown) * 16}px)`;
+  };
+
+  const start = async (): Promise<void> => {
+    try {
+      const [{ createHero }, { autoScroll }] = await Promise.all([import('../scene/hero'), import('../scene/autoScroll')]);
+      const hero = await createHero({
+        track, canvas,
+        anchor: find<HTMLElement>('.hero-anchor'),
+        labels: [...document.querySelectorAll<HTMLElement>('.hero-label')],
+        onProgress,
+      }, state);
+      apply = hero.setState;
+      document.documentElement.classList.add('scene-ready');
+      autoScroll(track);
+    } catch {
+      // No WebGL: the poster and the page still work.
+    }
+  };
+  if (document.readyState === 'complete') void start();
+  else addEventListener('load', () => void start(), { once: true });
+</script>

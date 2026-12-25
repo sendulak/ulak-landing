@@ -1,0 +1,12 @@
+---
+import ToolDemo from './demo/ToolDemo.svelte';
+---
+<section id="tool" class="py-20 md:py-28" aria-labelledby="tool-title">
+  <div class="shell">
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+      <h2 id="tool-title" class="heading">See the actual tool</h2>
+      <p class="max-w-[46ch] text-lg text-muted">Click through a whole campaign, from brand to results. It is an interactive demo with sample data, so nothing gets sent.</p>
+    </div>
+    <div class="mt-10"><ToolDemo client:visible /></div>
+  </div>
+</section>
